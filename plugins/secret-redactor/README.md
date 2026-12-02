@@ -21,7 +21,7 @@ The plugin has no settings and no commands. When a tool result shows a secrets f
 
 Only the tool result on its way to the agent. The plugin reads no file from disk and remembers nothing between results.
 
-A secrets file is a file, in any folder, whose base name is `.mcp.json` or `.claude.json`, starts with `.env` (such as `.env`, `.env.local`, `.envrc`, and `.env-backup`), or ends with `.env` (such as `prod.env`), in any letter case. A name that ends in `.example`, `.sample`, `.template`, or `.dist` is a template and is not one. A file named `environment.txt` or `env.json` is not one, and neither is code that reads the environment: `process.env`, `import.meta.env`, `Deno.env`, and `Bun.env`, or a `<name>.env` that the text goes on to index or call, as in `config.env[key]`.
+A secrets file is a file, in any folder, whose base name is `.mcp.json`, `.claude.json`, or `gradle.properties`, starts with `.env` (such as `.env`, `.env.local`, `.envrc`, and `.env-backup`), or ends with `.env` (such as `prod.env`), in any letter case. A name that ends in `.example`, `.sample`, `.template`, or `.dist` is a template and is not one. A file named `environment.txt` or `env.json` is not one, and neither is code that reads the environment: `process.env`, `import.meta.env`, `Deno.env`, and `Bun.env`, or a `<name>.env` that the text goes on to index or call, as in `config.env[key]`.
 
 A tool result shows a secrets file when the tool call's input (a `file_path`, a `path`, or a Bash command) or the result text names one. Every other tool result goes through as it is, even when it holds the same text as a secret.
 

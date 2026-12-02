@@ -543,6 +543,14 @@ describe('a result that is about a secrets file', () => {
 		expect(storedResultOf(session)).toBe(`/srv/app/.env:3:API_KEY=${R}\n/srv/app/.env:4:DB_PORT=5432`)
 	})
 
+	test('redacts the secrets of a gradle.properties, including keyPassword and KeyPassword', async ($, on) => {
+		const properties = 'signing.keyPassword=a\nsigning.KeyPassword=b\nstorePassword=c\norg.gradle.jvmargs=-Xmx2g'
+
+		expect(await shownAfter($, worldOn(on), bash('cat android/gradle.properties'), properties)).toBe(
+			`signing.keyPassword=${R}\nsigning.KeyPassword=${R}\nstorePassword=${R}\norg.gradle.jvmargs=-Xmx2g`,
+		)
+	})
+
 	test('does not carry over to the next result', async ($, on) => {
 		const world = worldOn(on)
 

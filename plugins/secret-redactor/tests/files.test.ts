@@ -5,8 +5,8 @@ import { isSecretsFileName, namesSecretsFile } from '../hooks/files.js'
 tier('user')
 
 describe('which file names make a secrets file', () => {
-	test('.mcp.json, .claude.json, .env, .env.*, and *.env count, in any letter case', () => {
-		const names = ['.mcp.json', '.MCP.JSON', '.claude.json', '.Claude.JSON', '.env', '.ENV', '.env.local', '.envrc', '.env-backup', 'prod.env', 'Prod.ENV']
+	test('.mcp.json, .claude.json, gradle.properties, .env, .env.*, and *.env count, in any letter case', () => {
+		const names = ['.mcp.json', '.MCP.JSON', '.claude.json', '.Claude.JSON', 'gradle.properties', 'Gradle.Properties', '.env', '.ENV', '.env.local', '.envrc', '.env-backup', 'prod.env', 'Prod.ENV']
 
 		for (const name of names) {
 			expect(isSecretsFileName(name), name).toBe(true)
@@ -20,7 +20,7 @@ describe('which file names make a secrets file', () => {
 	})
 
 	test('names that only resemble them do not count', () => {
-		for (const name of ['environment.txt', 'env.json', 'env', 'mcp.json', 'claude.json', '.mcp.json.bak', 'notes.txt', '']) {
+		for (const name of ['environment.txt', 'env.json', 'env', 'mcp.json', 'claude.json', '.mcp.json.bak', 'gradle.properties.bak', 'application.properties', 'notes.txt', '']) {
 			expect(isSecretsFileName(name), name).toBe(false)
 		}
 	})

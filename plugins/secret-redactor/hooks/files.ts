@@ -7,14 +7,15 @@ const TEMPLATE_NAME = /\.(?:example|sample|template|dist)$/i
 
 /**
  * Whether a file's base name makes it a secrets file: `.mcp.json`,
- * `.claude.json`, a name that starts with `.env` (`.env`, `.env.local`,
- * `.envrc`, `.env-backup`), or a name that ends with `.env`, in any letter
- * case. A template, whose name ends in `.example`, `.sample`, `.template`, or
- * `.dist`, is not one.
+ * `.claude.json`, `gradle.properties`, a name that starts with `.env` (`.env`,
+ * `.env.local`, `.envrc`, `.env-backup`), or a name that ends with `.env`, in
+ * any letter case. A template, whose name ends in `.example`, `.sample`,
+ * `.template`, or `.dist`, is not one.
  */
 export function isSecretsFileName(name: string): boolean {
 	const lower = name.toLowerCase()
-	const isNamedLikeOne = lower === '.mcp.json' || lower === '.claude.json' || lower.startsWith('.env') || lower.endsWith('.env')
+	const isNamedLikeOne =
+		lower === '.mcp.json' || lower === '.claude.json' || lower === 'gradle.properties' || lower.startsWith('.env') || lower.endsWith('.env')
 
 	return isNamedLikeOne && !TEMPLATE_NAME.test(lower)
 }
